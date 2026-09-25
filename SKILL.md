@@ -38,11 +38,6 @@ Justfile. To re-inspect on demand: `just --list` for names + doc comments,
 `just --show <target>` to read a recipe's body, `just --dump` for the whole
 file — all read-only and auto-approved.)
 
-If the line above shows literal `` !`…` `` text or a "shell command execution
-disabled by policy" message instead of a target list, the injection didn't
-run (policy-disabled, or you're in a subdirectory). Just run `just --list`
-yourself before proceeding.
-
 ## When no target fits the operation
 
 1. **Check first** — scan the injected list / `just --list`; the operation may
