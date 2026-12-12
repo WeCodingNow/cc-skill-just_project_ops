@@ -30,16 +30,25 @@ executes arbitrary project code and stays behind a normal permission prompt.
 ## Install
 
 This repo *is* the skill — Claude Code loads a skill from a directory
-containing a `SKILL.md`. To make it available globally, symlink it into your
-skills directory:
+containing a `SKILL.md`. Run the installer to symlink it into a skills
+directory:
 
 ```sh
-ln -s /path/to/cc-skill-just_project_ops ~/.claude/skills/just-project-ops
+./install.py --global   # into ~/.claude/skills
+./install.py            # into ./.claude/skills of the current directory,
+                        # assumed to be a Claude-powered project
+./install.py --uninstall --global   # remove the link --global created
 ```
 
-The symlink name (`just-project-ops`) must match the skill `name:` in
-`SKILL.md`'s frontmatter, since `allowed-tools` references the script by that
-installed path.
+The installer is driven by the [`vendor/extension-installer`](./vendor/extension-installer/)
+engine, a git submodule of this repo; the configuration it runs lives at the
+top of [`install.py`](./install.py), and installs the skill under the name
+`just-project-ops` — the name `allowed-tools` references the script by. On
+install, an existing correct symlink is left alone; anything else already at
+the destination is backed up, never overwritten. On uninstall, only a symlink
+pointing at this repo is removed; anything else is refused.
+`./install.py --global --check` reports whether the installed link matches
+the repo.
 
 ## Requirements
 
@@ -52,5 +61,7 @@ installed path.
 
 ```
 SKILL.md              - the skill itself: prefer-the-target rule, the bar for authoring targets
+install.py            - configuration plus entry point; delegates to the vendored engine
+vendor/extension-installer/ - the installer engine, vendored as a git submodule
 scripts/list-ops.sh   - inject the project's just targets with example invocations (read-only introspection)
 ```
